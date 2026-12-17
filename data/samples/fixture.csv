@@ -1,0 +1,5 @@
+customer_id,gender,senior_citizen,partner,dependents,tenure,phone_service,multiple_lines,internet_service,online_security,online_backup,device_protection,tech_support,streaming_tv,streaming_movies,contract,paperless_billing,payment_method,monthly_charges,total_charges,churn
+0001-AAAAA,Male,0,No,No,0,Yes,No,DSL,No,No,No,No,No,No,One year,No,Mailed check,20, , yes 
+0002-BBBBB,Male,0,No,No,13,Yes,No,DSL,No,No,No,No,No,No,One year,No,Mailed check,35,455,No
+0003-CCCCC,Male,0,No,No,25,Yes,No,DSL,No,No,No,No,No,No,One year,No,Mailed check,70,1750,No
+0004-DDDDD,Male,0,No,No,49,Yes,No,DSL,No,No,No,No,No,No,One year,No,Mailed check,90,4410, yes 

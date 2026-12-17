@@ -1,0 +1,22 @@
+// Create each measure separately in Customers.
+Customer Count = COUNTROWS(Customers)
+
+Churned Customers = COALESCE(SUM(Customers[churn_flag]), 0)
+
+Churn Rate = DIVIDE([Churned Customers], [Customer Count])
+
+Monthly Charge Proxy = SUM(Customers[monthly_charges])
+
+Mean Charge = AVERAGE(Customers[monthly_charges])
+
+Exposure Proxy = COALESCE(CALCULATE([Monthly Charge Proxy], KEEPFILTERS(Customers[churn_flag] = 1)), 0)
+
+Selected Exposure Share = DIVIDE([Exposure Proxy], CALCULATE([Exposure Proxy], ALLSELECTED(Customers)))
+
+Portfolio Rate = CALCULATE([Churn Rate], REMOVEFILTERS(Customers))
+
+Rate Gap pp = 100 * ([Churn Rate] - [Portfolio Rate])
+
+Priority Proxy = IF([Customer Count] >= 100 && [Rate Gap pp] > 0, [Exposure Proxy])
+
+Scenario Proxy = [Exposure Proxy] * SELECTEDVALUE(Scenario[Value], 0.05)
